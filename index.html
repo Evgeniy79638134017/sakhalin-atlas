@@ -398,6 +398,137 @@ footer::before{content:"";position:absolute;bottom:-40%;left:50%;width:120%;heig
   .stat{padding:2rem 1rem}
   .nav{padding:14px 16px}
 }
+
+/* === MOBILE-FIRST OVERRIDE (95% трафика — телефоны) === */
+@media (max-width:780px){
+  body{font-size:15px}
+  /* HERO компактнее */
+  .hero{min-height:78vh;padding:0 18px 3rem}
+  .hero-meta{display:none}
+  .hero-h{font-size:38px;letter-spacing:-0.5px;line-height:1.05}
+  .hero-sub{font-size:14px;margin-bottom:1.5rem}
+  .hero-eyebrow{font-size:10px;letter-spacing:2px}
+  .hero-cta{flex-direction:column;width:100%}
+  .hero-cta .btn{width:100%;justify-content:center;padding:14px 20px}
+  .scroll-indi{display:none}
+
+  /* Marquee тише */
+  .mq-item{font-size:24px;gap:24px}
+  .marquee-track{gap:24px}
+
+  /* Sections — меньше воздуха */
+  section{padding:3.5rem 18px}
+  .section-h{font-size:32px;line-height:1.1}
+  .section-lead{font-size:14px;margin-bottom:2rem}
+  .num-tag{font-size:10px;letter-spacing:2px}
+
+  /* BENTO — 1 колонка, без перекрытий */
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto;gap:10px}
+  .bento-cell{grid-column:1/-1 !important;grid-row:auto !important;padding:1.5rem;min-height:auto}
+  .bento-1 .b-num{position:static;font-size:64px;margin-bottom:1rem}
+  .bento-1 .b-cap{position:static;margin-bottom:.5rem}
+  .bento-cell h3{font-size:22px}
+  .bento-1 h3{font-size:26px}
+  .bento-2{flex-direction:row;gap:14px;text-align:left;padding:1.25rem 1.5rem}
+  .bento-2 .b-num{font-size:48px}
+  .bento-2 .b-cap{font-size:11px;margin-top:0}
+  .bento-4{flex-direction:column;gap:1rem}
+  .bento-4-shape{width:100%;height:80px}
+
+  /* MAP */
+  #map{height:380px;border-radius:14px}
+  .map-h{flex-direction:column;align-items:flex-start;gap:.5rem}
+  .map-meta{font-size:10px;gap:14px}
+  .map-meta-num{font-size:22px}
+  .map-filters{gap:6px}
+  .fchip{padding:7px 12px;font-size:12px;min-height:36px}
+
+  /* STATS — 2x2 */
+  .stats{padding:4rem 18px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:1.5rem .75rem;border-right:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:none}
+  .stat-num{font-size:56px;letter-spacing:-1px}
+  .stat-cap{font-size:10px;margin-top:.5rem}
+
+  /* PLANNER — стек, кнопки тач-friendly */
+  #planner{padding:3.5rem 18px}
+  .planner{display:block}
+  .planner-grid{grid-template-columns:1fr;gap:24px}
+  .planner-form{padding:1.5rem;border-radius:18px}
+  .field{margin-bottom:1.5rem}
+  .label{font-size:11px}
+  .pill,.tile{min-height:42px;padding:10px 14px;font-size:13px;display:flex;align-items:center}
+  .tile{padding:14px 12px;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+  .tiles{grid-template-columns:1fr 1fr;gap:8px}
+  .btn-build{width:100%;padding:16px;font-size:13px}
+  .cta{justify-content:stretch}
+
+  /* HISTORY — статичный стек, без sticky */
+  .history{padding:4rem 0}
+  .history-intro{padding:0 18px}
+  .scrolly{padding:0 18px}
+  .scrolly-grid{grid-template-columns:1fr;gap:0}
+  .scrolly-sticky{position:relative !important;top:0 !important;height:240px;margin-bottom:1rem;border-radius:14px}
+  .scrolly-frame{opacity:1 !important;display:none}
+  .scrolly-frame:nth-of-type(var(--frame-i,1)){display:block}
+  .scrolly-text{padding:0;gap:2.5rem}
+  .story{padding:0}
+  .story-num{font-size:60px;margin-bottom:.75rem}
+  .story-h{font-size:28px;line-height:1.15}
+  .story-text{font-size:14px;line-height:1.65}
+  .story-fact{font-size:14px;padding:14px 16px}
+
+  /* На мобильных: показываем все 4 frame-блока стеком над текстом */
+  .scrolly-grid{display:flex;flex-direction:column}
+  .scrolly-sticky{display:none}
+  .story{position:relative;background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:1.5rem;margin-bottom:1rem}
+
+  /* CULINARY — 1 колонка */
+  .culinary{padding:4rem 18px}
+  .dishes{grid-template-columns:1fr 1fr;gap:10px}
+  .dish{min-height:auto;padding:1.25rem}
+  .dish-h{font-size:18px}
+  .dish-d{font-size:11px}
+
+  /* GALLERY — простой стек */
+  .gallery{padding:4rem 18px}
+  .gal-grid{display:flex;flex-direction:column;gap:10px}
+  .gal{height:200px !important;grid-column:auto !important;grid-row:auto !important;padding:1rem}
+  .gal-1{height:280px !important}
+  .gal-h{font-size:18px}
+  .gal-1 .gal-h{font-size:22px}
+
+  /* NOW (события) */
+  .now{padding:4rem 18px}
+  .event-list{grid-template-columns:1fr;gap:10px}
+  .event-card{padding:1.25rem 1.5rem}
+  .event-h{font-size:18px}
+  .event-date-num{font-size:36px}
+  .live-dot{font-size:10px;padding:8px 14px}
+
+  /* FOOTER */
+  footer{padding:4rem 18px 2rem}
+  .foot-h{font-size:36px}
+  .foot-bottom{flex-direction:column;gap:.75rem;text-align:center}
+
+  /* NAV */
+  .nav{padding:12px 16px}
+  .brand-mark{font-size:10px}
+  .nav.scrolled{padding:10px 16px}
+}
+
+/* Очень узкие — телефоны до 380px */
+@media (max-width:380px){
+  .hero-h{font-size:32px}
+  .section-h{font-size:26px}
+  .stat-num{font-size:42px}
+  .stats-grid{grid-template-columns:1fr}
+  .stat:nth-child(2n){border-right:1px solid var(--line)}
+  .dishes{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -1067,30 +1198,45 @@ const ACT = [
   {id:"surf",name:"Сёрфинг в Лесном",desc:"Дикий пляж, серф-станция.",cost:3500,tags:["act","sea"],int:["active","sea"],season:"summer",level:"medium"}
 ];
 
-const planner = document.getElementById("planner");
-planner.addEventListener("click", e=>{
-  const btn = e.target.closest(".pill, .tile");
-  if(!btn) return;
-  const group = btn.parentElement;
-  const name = group.dataset.group;
-  const multi = group.dataset.multi === "1";
-  const v = btn.dataset.v;
-  if(multi){
-    if(!Array.isArray(state[name])) state[name] = [];
-    const i = state[name].indexOf(v);
-    if(i >= 0){ state[name].splice(i,1); btn.classList.remove("on"); }
-    else { state[name].push(v); btn.classList.add("on"); }
-    if(name === "int"){
-      const n = state.int.length;
-      document.getElementById("int-count").textContent = n + " выбрано";
-    }
-  } else {
-    state[name] = v;
-    group.querySelectorAll(".pill, .tile").forEach(x=>x.classList.remove("on"));
-    btn.classList.add("on");
-    if(name === "group") document.getElementById("q-kids-box").style.display = v === "family" ? "block" : "none";
-  }
-});
+// Прямые обработчики на каждую pill/tile — надёжнее event delegation на тач-устройствах
+function bindPlannerControls(){
+  document.querySelectorAll("#planner .pill, #planner .tile").forEach(function(btn){
+    btn.setAttribute("role","button");
+    btn.setAttribute("tabindex","0");
+    var handler = function(e){
+      e.preventDefault();
+      var group = btn.parentElement;
+      var name = group.dataset.group;
+      var multi = group.dataset.multi === "1";
+      var v = btn.dataset.v;
+      if(multi){
+        if(!Array.isArray(state[name])) state[name] = [];
+        var i = state[name].indexOf(v);
+        if(i >= 0){ state[name].splice(i,1); btn.classList.remove("on"); }
+        else { state[name].push(v); btn.classList.add("on"); }
+        if(name === "int"){
+          var n = state.int.length;
+          var el = document.getElementById("int-count");
+          if(el) el.textContent = n + " выбрано";
+        }
+      } else {
+        state[name] = v;
+        group.querySelectorAll(".pill, .tile").forEach(function(x){x.classList.remove("on")});
+        btn.classList.add("on");
+        if(name === "group"){
+          var kb = document.getElementById("q-kids-box");
+          if(kb) kb.style.display = v === "family" ? "block" : "none";
+        }
+      }
+    };
+    btn.addEventListener("click", handler);
+    btn.addEventListener("touchend", function(e){ e.preventDefault(); handler(e); });
+    btn.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); handler(e); }
+    });
+  });
+}
+bindPlannerControls();
 
 const sz = document.getElementById("q-size");
 sz.addEventListener("input", ()=>{ state.size = +sz.value; document.getElementById("q-size-out").textContent = sz.value+" чел."; });
