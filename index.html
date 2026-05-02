@@ -884,10 +884,18 @@ footer::before{content:"";position:absolute;bottom:-40%;left:50%;width:120%;heig
 <!-- ================ SCRIPTS ================ -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-// === LOADER ===
-window.addEventListener("load", ()=>{
-  setTimeout(()=> document.getElementById("loader").classList.add("gone"), 1100);
-});
+// === LOADER === (надёжное скрытие даже при медленном CDN или JS-ошибке)
+function hideLoader(){
+  var l = document.getElementById("loader");
+  if(l) l.classList.add("gone");
+}
+if(document.readyState === "complete"){
+  setTimeout(hideLoader, 800);
+} else {
+  document.addEventListener("DOMContentLoaded", function(){ setTimeout(hideLoader, 1100); });
+  window.addEventListener("load", function(){ setTimeout(hideLoader, 200); });
+}
+setTimeout(hideLoader, 2500);
 
 // === CUSTOM CURSOR ===
 const cur = document.getElementById("cur");
